@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+*.db
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/
+*.bak
+backend/collectors/windows_collector_state.json
+backend/collectors/windows_collector_state.tmp

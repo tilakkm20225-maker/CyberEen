@@ -1,0 +1,6 @@
+{"event_type":"login","source_ip":"198.51.100.25","username":"analyst-demo","message":"Failed login demonstration 1","outcome":"failed"}
+{"event_type":"login","source_ip":"198.51.100.25","username":"analyst-demo","message":"Failed login demonstration 2","outcome":"failed"}
+{"event_type":"login","source_ip":"198.51.100.25","username":"analyst-demo","message":"Failed login demonstration 3","outcome":"failed"}
+{"event_type":"login","source_ip":"198.51.100.25","username":"analyst-demo","message":"Failed login demonstration 4","outcome":"failed"}
+{"event_type":"login","source_ip":"198.51.100.25","username":"analyst-demo","message":"Failed login demonstration 5","outcome":"failed"}
+{"event_type":"port_scan","source_ip":"192.0.2.77","username":null,"message":"Authorized lab port scan simulation","outcome":"detected"}

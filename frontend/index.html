@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>CyberEen | SOC Dashboard</title>
+
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">C</span>
+      <div>
+        <b>CyberEen</b>
+        <small>SECURITY OPERATIONS</small>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav>
+      <a class="active" href="#overview">▦ &nbsp; Overview</a>
+      <a href="#events">◉ &nbsp; Security Events</a>
+      <a href="#incidents">⚑ &nbsp; Incidents</a>
+      <a href="#mitre">⌘ &nbsp; MITRE ATT&CK</a>
+    </nav>
+
+        <button id="logoutButton" class="logout-button">
+      ↪ &nbsp; Logout
+    </button>
+
+    <div class="sidebar-info">
+      <span class="pulse"></span>
+      <div>
+        <b>Monitoring workspace</b>
+        <small>CyberEen SOC v1.0</small>
+      </div>
+    </div>
+  </aside>
+
+
+  <main class="main">
+
+    <header id="overview">
+      <div>
+        <p class="eyebrow">SECURITY OPERATIONS CENTER</p>
+        <h1>SOC Dashboard</h1>
+        <p class="sub">
+          Monitor security events, detect suspicious activities and investigate incidents.
+        </p>
+      </div>
+
+      <div class="live" id="connectionBadge">
+        <span class="pulse"></span>
+        <span id="connectionText">Connecting...</span>
+      </div>
+    </header>
+
+
+    <!-- METRIC CARDS -->
+
+    <section class="cards">
+
+      <article class="metric">
+        <span>Total Events</span>
+        <strong id="totalEvents">0</strong>
+        <small>Events received</small>
+      </article>
+
+      <article class="metric">
+        <span>Detected Threats</span>
+        <strong id="detectedThreats">0</strong>
+        <small>Matched detection rules</small>
+      </article>
+
+      <article class="metric">
+        <span>Critical Events</span>
+        <strong id="criticalEvents">0</strong>
+        <small>Critical severity</small>
+      </article>
+
+      <article class="metric">
+        <span>Open Incidents</span>
+        <strong id="openIncidents">0</strong>
+        <small>Require investigation</small>
+      </article>
+
+    </section>
+
+
+    <!-- ANALYTICS -->
+
+    <section class="grid">
+
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Threat Severity Analytics</h2>
+            <p>Severity distribution across all stored security events</p>
+          </div>
+
+          <span class="tag">LIVE ANALYTICS</span>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="severityChart"></canvas>
+        </div>
+      </article>
+
+
+      <article class="panel">
+
+        <div class="panel-head">
+          <div>
+            <h2>Security Monitoring</h2>
+            <p>Backend and event-stream connection</p>
+          </div>
+        </div>
+
+        <div class="connection">
+          <span class="pulse"></span>
+          <b id="connectionDetails">Checking connection...</b>
+        </div>
+
+        <div class="system-info">
+          <div>
+            <span>Platform</span>
+            <b>CyberEen SOC</b>
+          </div>
+
+          <div>
+            <span>Detection Engine</span>
+            <b class="status-active">Active</b>
+          </div>
+
+          <div>
+            <span>MITRE Integration</span>
+            <b class="status-active" id="mitreStatus">Loading...</b>
+          </div>
+        </div>
+
+        <button id="sampleButton" class="primary-button">
+          Send Sample Security Event
+        </button>
+
+        <p class="hint" id="sampleMessage">
+          Generate a demonstration event to test the detection pipeline.
+        </p>
+
+      </article>
+
+    </section>
+
+
+    <!-- SECURITY EVENTS -->
+
+    <section class="panel table-panel" id="events">
+
+      <div class="panel-head">
+        <div>
+          <h2>Security Event Monitoring</h2>
+          <p>Latest security events ingested by CyberEen</p>
+        </div>
+
+        <button class="secondary" id="refreshButton">
+          ↻ Refresh
+        </button>
+      </div>
+
+
+      <div class="filters">
+
+        <input
+          type="text"
+          id="eventSearch"
+          placeholder="Search event, IP address or detection..."
+        >
+
+        <select id="severityFilter">
+          <option value="all">All Severities</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+
+        <select id="detectionFilter">
+          <option value="all">All Events</option>
+          <option value="detected">Detected Threats</option>
+          <option value="normal">Normal Events</option>
+        </select>
+
+      </div>
+
+
+      <div class="table-wrap">
+
+        <table>
+          <thead>
+            <tr>
+              <th>TIME</th>
+              <th>EVENT</th>
+              <th>SOURCE IP</th>
+              <th>OUTCOME</th>
+              <th>SEVERITY</th>
+              <th>DETECTION</th>
+              <th>MITRE ID</th>
+            </tr>
+          </thead>
+
+          <tbody id="eventsBody">
+            <tr>
+              <td colspan="7" class="empty">Loading security events...</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <div class="table-footer">
+        Showing latest events returned by the API.
+      </div>
+
+    </section>
+
+
+    <!-- INCIDENT MANAGEMENT -->
+
+    <section class="panel table-panel" id="incidents">
+
+      <div class="panel-head">
+        <div>
+          <h2>Incident Management</h2>
+          <p>Security incidents requiring investigation</p>
+        </div>
+
+        <span class="tag">INCIDENT QUEUE</span>
+      </div>
+
+
+      <div class="table-wrap">
+
+        <table>
+          <thead>
+            <tr>
+              <th>INCIDENT ID</th>
+              <th>INCIDENT</th>
+              <th>SOURCE IP</th>
+              <th>SEVERITY</th>
+              <th>STATUS</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody id="incidentsBody">
+            <tr>
+              <td colspan="6" class="empty">Loading incidents...</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <!-- MITRE ATT&CK -->
+
+    <section class="panel table-panel" id="mitre">
+
+      <div class="panel-head">
+        <div>
+          <h2>MITRE ATT&CK Intelligence</h2>
+          <p>Attack techniques associated with CyberEen detection rules</p>
+        </div>
+
+        <span class="tag">THREAT FRAMEWORK</span>
+      </div>
+
+
+      <div class="mitre-intro">
+        <div class="mitre-icon">⌘</div>
+
+        <div>
+          <b>MITRE ATT&CK Integration</b>
+          <p>
+            Detected security activities can be associated with recognized
+            adversary tactics and techniques.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="table-wrap">
+
+        <table>
+          <thead>
+            <tr>
+              <th>TECHNIQUE ID</th>
+              <th>TECHNIQUE NAME</th>
+              <th>TACTIC</th>
+              <th>DETECTION RULE</th>
+            </tr>
+          </thead>
+
+          <tbody id="mitreBody">
+            <tr>
+              <td colspan="4" class="empty">Loading MITRE techniques...</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <footer>
+      CyberEen SOC Prototype · Use only on systems and logs you are authorized to monitor.
+    </footer>
+
+  </main>
+
+
+  <script src="/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: cybereen
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: CYBEREEN_API_KEY
+        sync: false
