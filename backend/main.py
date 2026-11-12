@@ -12,7 +12,7 @@ import os
 
 from dotenv import load_dotenv
 
-load_dotenv(override=True)
+load_dotenv(override=False)
 
 CYBEREEN_API_KEY = os.getenv("CYBEREEN_API_KEY", "").strip()
 
